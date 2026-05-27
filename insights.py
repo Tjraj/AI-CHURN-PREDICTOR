@@ -8,10 +8,21 @@ from pathlib import Path
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 
+API_KEY = None
+
 try:
     import streamlit as st
-    API_KEY = st.secrets.get("OPENROUTER_API_KEY") or os.getenv("OPENROUTER_API_KEY")
+    API_KEY = st.secrets.get("OPENROUTER_API_KEY")
 except Exception:
+    pass
+
+if not API_KEY:
+    API_KEY = os.getenv("OPENROUTER_API_KEY")
+
+if not API_KEY:
+    from dotenv import load_dotenv
+    from pathlib import Path
+    load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
     API_KEY = os.getenv("OPENROUTER_API_KEY")
 
 
