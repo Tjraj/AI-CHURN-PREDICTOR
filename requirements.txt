@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+xgboost
+shap
+streamlit
+groq
+python-dotenv
+fpdf2
+openpyxl
+plotly
+requests
